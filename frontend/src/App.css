@@ -1,0 +1,174 @@
+/* ======================== GENEL GÖRÜNÜM ======================== */
+body {
+  background-color: #f7f3ef; /* açık bej arka plan */
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #1e2a38;
+}
+
+/* Takvimi ortala ve bej tonlu kutu yap */
+.calendar-container {
+  max-width: 80%;
+  margin: 40px auto;
+  background: #fffdfb;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+  border: 1px solid #d9d4cf;
+}
+
+/* ======================== TAKVİM RENKLERİ ======================== */
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #cfd6df !important; /* grid çizgileri: soft lacivert gri */
+}
+
+.fc .fc-timegrid-slot {
+  border-top: 1px solid #cfd6df !important;
+}
+
+.fc .fc-col-header-cell {
+  background: #e8ecf3 !important; /* açık lacivert-gri */
+  color: #1e2a38 !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 2px solid #cfd6df !important;
+}
+
+.fc-scrollgrid {
+  border: none !important;
+}
+
+/* ======================== SAAT SÜTUNU ======================== */
+.fc-timegrid-axis,
+.fc-timegrid-axis .fc-timegrid-slot {
+  border: none !important;
+  background: transparent !important;
+}
+
+.fc-timegrid-slot-label {
+  border: none !important;
+  background: transparent !important;
+  text-align: right !important;
+  padding-right: 10px !important;
+  font-weight: 500 !important;
+  color: #2b3b52 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Sol taraftaki çizgileri kaldır */
+.fc-timegrid-axis-frame,
+.fc-timegrid-slot-lane {
+  border: none !important;
+}
+
+/* ======================== HAFTA SONU ======================== */
+.fc-day.fc-weekend-day {
+  background-color: #f1f2f4 !important;
+  pointer-events: none !important;
+  opacity: 0.8 !important;
+}
+
+/* ======================== SEÇİM & HOVER ======================== */
+.fc-highlight-skeleton,
+.fc-highlight {
+  background: transparent !important;
+  border: none !important;
+}
+
+.fc .fc-timegrid-slot.fc-timegrid-slot-lane.fc-highlight {
+  border: 2px solid #274472 !important; /* navy blue kenarlık */
+  border-radius: 6px !important;
+  background: rgba(39, 68, 114, 0.15) !important; /* yarı saydam lacivert */
+}
+
+/* ======================== ETKİNLİK STİLİ ======================== */
+.fc-event {
+  background-color: #274472 !important; /* navy blue */
+  border: none !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  font-size: 0.85rem !important;
+  padding: 3px 6px !important;
+}
+
+/* ======================== BUTON ======================== */
+.fixed {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  background-color: #274472 !important; /* lacivert buton */
+  color: #fff !important;
+  padding: 10px 20px !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000 !important;
+  transition: all 0.25s ease;
+  border: none !important;
+}
+
+.fixed:hover {
+  background-color: #1b335a !important;
+  transform: translateY(-2px);
+}
+
+/* ======================== DİĞER ======================== */
+.fc-toolbar-title {
+  font-size: 1.3rem !important;
+  color: #1e2a38 !important;
+  font-weight: 600 !important;
+}
+
+.fc-button {
+  background: #e8ecf3 !important;
+  border: 1px solid #c2cada !important;
+  color: #1e2a38 !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+}
+
+.fc-button:hover {
+  background: #dbe3f0 !important;
+}
+
+/* Bugün butonunu gizle (hafta sonuysa) */
+.fc-today-button {
+  display: none !important;
+}
+
+/* ======================== HAFTA SONU SEÇİMİNİ GİZLE ======================== */
+.fc-day.fc-weekend-day .fc-highlight,
+.fc-day.fc-weekend-day .fc-highlight-skeleton {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+/* Hafta sonları: gri, seçilemez */
+.fc-day.fc-weekend-disabled {
+  background-color: #aaabad !important;
+  opacity: 0.7;
+  pointer-events: none !important;
+}
+
+/* Bugünden önceki günler: açık gri, tıklanamaz */
+.fc-day.fc-past-day {
+  background-color: #aaabad !important;
+  pointer-events: none !important;
+  opacity: 0.6;
+}
+
+/* Slot (saat) gri efektleri */
+.fc-timegrid-col.fc-past-day {
+  background-color: #aaabad !important;
+  pointer-events: none !important;
+}
+
+/* Hafta içi normal renk */
+.fc-day:not(.fc-past-day):not(.fc-weekend-disabled) {
+  background-color: #fff !important;
+}
